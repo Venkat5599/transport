@@ -30,12 +30,7 @@ export function StatCard({
               <p className="text-xs text-muted-foreground">{description}</p>
             )}
             {trend && (
-              <p
-                className={cn(
-                  "text-xs font-medium",
-                  trend.positive ? "text-green-500" : "text-red-500"
-                )}
-              >
+              <p className="text-xs font-medium text-muted-foreground">
                 {trend.positive ? "+" : ""}
                 {trend.value}% from last month
               </p>

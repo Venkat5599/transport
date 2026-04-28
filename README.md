@@ -1,157 +1,362 @@
-# SRM Drives
+# SRM Drives - Bus Booking & Tracking System
 
-SRM Drives is a smart bus tracking platform for campus transport operations. It provides role-based experiences for students, drivers, and admins, with real-time trip updates, bus search, booking, and operations management.
+A comprehensive bus booking and real-time tracking system built for SRM University students. This DBMS project uses MySQL as the database backend with a modern tech stack.
 
-## Repository Layout
+## 🚀 Features
 
-- frontend: React + Vite web app
-- backend: Hono + Bun API service
-- shared: shared type definitions
-- infra: Docker and compose assets
-- docs: project documentation
+### For Students
+- **Search & Book Buses**: Find buses by route, view schedules, and book seats
+- **Live Tracking**: Real-time bus location tracking on interactive maps
+- **Waiting Notifications**: Mark yourself as waiting at stops and get proximity alerts
+- **Booking Management**: View and manage your bookings
+- **Feedback System**: Rate and review bus services
 
-## Core Features
+### For Drivers
+- **Trip Management**: Start/stop trips, update locations
+- **Passenger Alerts**: See waiting students with proximity indicators
+- **Route Navigation**: View assigned routes and stops
 
-- Student flow
-- Register and login
-- Search buses by source and destination
-- View route and live bus status
-- Select and manage bookings
-- Submit bus feedback
+### For Admins
+- **Fleet Management**: Add, edit, and remove buses
+- **Route Management**: Create and manage routes with multiple stops
+- **Driver Management**: Assign drivers to buses
+- **Analytics Dashboard**: View system statistics and usage metrics
 
-- Driver flow
-- Access dashboard and assigned bus details
-- Start and end trips
-- Update live location and progress through stops
+## 🛠️ Tech Stack
 
-- Admin flow
-- View stats and drivers
-- Create, update, and delete buses
-- Create, update, and delete routes
-- Assign drivers to buses
+### Backend
+- **Runtime**: Bun (Fast JavaScript runtime)
+- **Framework**: Hono (Lightweight web framework)
+- **Database**: MySQL 8.0
+- **ORM**: Drizzle ORM
+- **Authentication**: JWT (JSON Web Tokens)
+- **Password Hashing**: bcryptjs
 
-## Tech Stack
+### Frontend
+- **Framework**: React with Next.js
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS with Glassmorphism design
+- **State Management**: Zustand
+- **Data Fetching**: TanStack Query (React Query)
+- **Maps**: Leaflet with React-Leaflet
+- **Animations**: Framer Motion
+- **UI Components**: shadcn/ui
 
-- Frontend: React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router
-- Backend: Hono, TypeScript, Bun runtime
-- Database: MySQL + Drizzle ORM
-- Auth: JWT access and refresh token flow
+### Database
+- **DBMS**: MySQL 8.0
+- **Container**: Docker
+- **Schema Management**: Drizzle Kit
 
-## Prerequisites
+## 📋 Prerequisites
 
-- Node.js 18+
-- npm 9+
-- Bun 1.1+
-- MySQL 8+
+- **Node.js** (v18 or higher)
+- **Bun** (v1.0 or higher) - [Install Bun](https://bun.sh)
+- **Docker Desktop** - [Install Docker](https://www.docker.com/products/docker-desktop)
+- **Git**
 
-## Local Setup
+## 🔧 Installation & Setup
 
-1. Clone the repository.
-2. Install workspace dependencies from the repository root:
-
+### 1. Clone the Repository
 ```bash
+git clone <repository-url>
+cd srm-drives
+```
+
+### 2. Start MySQL Database
+```bash
+# Start Docker Desktop first, then run:
+docker-compose up -d
+
+# Verify MySQL is running:
+docker ps
+```
+
+### 3. Backend Setup
+```bash
+cd backend
+
+# Install dependencies
+bun install
+
+# Generate database schema
+bun run db:push
+
+# Seed the database with initial data
+bun run db:seed
+
+# Start the backend server
+bun run dev
+```
+
+The backend will start on `http://localhost:3000`
+
+### 4. Frontend Setup
+```bash
+cd frontend
+
+# Install dependencies
 npm install
+
+# Start the development server
+npm run dev
 ```
 
-3. Create environment file from the sample:
+The frontend will start on `http://localhost:5173`
 
+## 🗄️ Database Schema
+
+### Tables
+1. **students** - Student user accounts
+2. **drivers** - Driver user accounts
+3. **admins** - Admin user accounts
+4. **routes** - Bus routes with start/end locations
+5. **route_stops** - Individual stops on routes with coordinates
+6. **buses** - Bus fleet information
+7. **live_locations** - Real-time bus location data
+8. **bookings** - Student bus bookings
+9. **notifications** - User notifications
+10. **feedback** - Student feedback and ratings
+
+### ER Diagram Relationships
+- Students → Bookings (One-to-Many)
+- Students → Feedback (One-to-Many)
+- Drivers → Buses (One-to-One)
+- Routes → Route Stops (One-to-Many)
+- Routes → Buses (One-to-Many)
+- Buses → Live Locations (One-to-Many)
+- Buses → Bookings (One-to-Many)
+
+## 🔐 Test Credentials
+
+After running the seed script, use these credentials:
+
+### Admin
+- **Email**: admin@srm.edu.in
+- **Password**: admin123
+
+### Student
+- **Email**: student@srm.edu.in
+- **Password**: student123
+
+### Driver
+- **Email**: driver@srm.edu.in
+- **Password**: driver123
+
+## 🎯 Quick Start Demo
+
+1. **Start the servers** (backend on :3000, frontend on :5173)
+2. **Login as Student** using quick login button
+3. **Click "Start Demo Trip"** on the dashboard
+4. **Click "Track Live"** to see real-time bus movement
+5. **Mark yourself as waiting** to test proximity alerts
+
+## 📁 Project Structure
+
+```
+srm-drives/
+├── backend/
+│   ├── src/
+│   │   ├── db/
+│   │   │   ├── index.ts          # Database connection
+│   │   │   ├── schema.ts         # Database schema
+│   │   │   └── seed.ts           # Seed data script
+│   │   ├── middleware/
+│   │   │   ├── auth.ts           # JWT authentication
+│   │   │   └── rateLimiter.ts    # Rate limiting
+│   │   ├── routes/
+│   │   │   ├── auth.routes.ts    # Authentication endpoints
+│   │   │   ├── bus.routes.ts     # Bus management
+│   │   │   ├── student.routes.ts # Student features
+│   │   │   ├── driver.routes.ts  # Driver features
+│   │   │   ├── admin.routes.ts   # Admin features
+│   │   │   ├── simulation.routes.ts # Live tracking
+│   │   │   └── demo.routes.ts    # Demo features
+│   │   ├── services/             # Business logic
+│   │   ├── utils/                # Helper functions
+│   │   └── index.ts              # Main entry point
+│   ├── drizzle.config.ts         # Drizzle ORM config
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/           # React components
+│   │   ├── pages/                # Page components
+│   │   ├── hooks/                # Custom React hooks
+│   │   ├── services/             # API services
+│   │   ├── store/                # State management
+│   │   ├── lib/                  # Utilities
+│   │   └── types/                # TypeScript types
+│   ├── public/                   # Static assets
+│   └── package.json
+├── docker-compose.yml            # Docker configuration
+└── README.md
+```
+
+## 🔌 API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login user
+- `POST /api/auth/refresh` - Refresh JWT token
+
+### Buses
+- `GET /api/buses` - Get all buses
+- `GET /api/buses/search?from=X&to=Y` - Search buses
+- `GET /api/buses/:id` - Get bus details
+- `GET /api/buses/:id/live` - Get live location
+
+### Students
+- `GET /api/student/bookings` - Get student bookings
+- `POST /api/student/book` - Create booking
+- `DELETE /api/student/bookings/:id` - Cancel booking
+
+### Drivers
+- `GET /api/driver/bus` - Get assigned bus
+- `POST /api/driver/start-trip` - Start trip
+- `POST /api/driver/update-location` - Update location
+- `POST /api/driver/end-trip` - End trip
+
+### Admin
+- `GET /api/admin/stats` - Get system statistics
+- `POST /api/admin/buses` - Create bus
+- `PUT /api/admin/buses/:id` - Update bus
+- `DELETE /api/admin/buses/:id` - Delete bus
+- `POST /api/admin/routes` - Create route
+- `POST /api/admin/drivers` - Create driver
+
+### Simulation
+- `POST /api/simulation/student/waiting` - Mark as waiting
+- `GET /api/simulation/driver/waiting-students/:busId` - Get waiting students
+- `GET /api/simulation/proximity/:busId/:studentId` - Check proximity
+
+### Demo
+- `POST /api/demo/start-demo-trip` - Start demo trip with auto-movement
+
+## 🎨 UI Theme
+
+The application uses a **Black & White Glassmorphism** design:
+- Semi-transparent backgrounds with backdrop blur
+- White borders with low opacity
+- Smooth animations and transitions
+- Clean, modern aesthetic
+- Fully responsive design
+
+## 🧪 Testing the System
+
+### Test Bus Tracking
+1. Login as student
+2. Start demo trip
+3. Open live tracking page
+4. Watch bus move automatically every 8 seconds
+
+### Test Waiting Feature
+1. Login as student
+2. Go to live tracking
+3. Click "I'm Waiting at [Stop]"
+4. Login as driver (different browser/incognito)
+5. See waiting student in driver's trip control
+
+### Test Admin Features
+1. Login as admin
+2. View analytics dashboard
+3. Add new bus/route/driver
+4. View all system data
+
+## 🐛 Troubleshooting
+
+### MySQL Connection Issues
 ```bash
-cp .env.example .env
+# Check if MySQL container is running
+docker ps
+
+# Restart MySQL container
+docker-compose restart
+
+# View MySQL logs
+docker logs srm-drives-db
 ```
 
-On Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-4. Update .env values as needed (database credentials and JWT secrets).
-5. Ensure your MySQL server is running and create the database named srm_drives.
-6. Push schema to the database:
-
+### Backend Issues
 ```bash
-npm run db:push
+# Check backend logs
+cd backend
+bun run dev
+
+# Reset database
+bun run db:push
+bun run db:seed
 ```
 
-## Running The Project
-
-Run both services from the repository root in separate terminals.
-
-Backend:
-
+### Frontend Issues
 ```bash
-npm run dev:backend
+# Clear cache and reinstall
+cd frontend
+rm -rf node_modules .next
+npm install
+npm run dev
 ```
 
-Frontend:
+## 📊 Database Management
 
+### View Database in Browser
 ```bash
-npm run dev:frontend
+cd backend
+bun run db:studio
+```
+Opens Drizzle Studio on `http://localhost:4983`
+
+### Direct MySQL Access
+```bash
+docker exec -it srm-drives-db mysql -uroot -prootpassword srm_drives
 ```
 
-Default local URLs:
+### Backup Database
+```bash
+docker exec srm-drives-db mysqldump -uroot -prootpassword srm_drives > backup.sql
+```
 
-- Frontend: http://localhost:5173
-- Backend: http://localhost:3000
-- Health check: http://localhost:3000/health
+### Restore Database
+```bash
+docker exec -i srm-drives-db mysql -uroot -prootpassword srm_drives < backup.sql
+```
 
-## Environment Variables
+## 🚀 Production Deployment
 
-The project uses the following variables (see .env.example):
+### Environment Variables
+Create `.env.production` files with:
+- Secure JWT secrets
+- Production database URL
+- CORS allowed origins
+- API rate limits
 
-- DATABASE_URL
-- JWT_SECRET
-- JWT_REFRESH_SECRET
-- JWT_EXPIRES_IN
-- JWT_REFRESH_EXPIRES_IN
-- PORT
-- NODE_ENV
-- FRONTEND_URL
-- REDIS_URL (optional)
+### Build Commands
+```bash
+# Backend
+cd backend
+bun run build
+bun run start
 
-## NPM Scripts (Root)
+# Frontend
+cd frontend
+npm run build
+npm run start
+```
 
-- npm run dev:frontend
-- npm run dev:backend
-- npm run build:frontend
-- npm run build:backend
-- npm run db:generate
-- npm run db:migrate
-- npm run db:push
-- npm run lint
-- npm run typecheck
+## 📝 License
 
-## API Overview
+This project is created for educational purposes as part of a DBMS course project.
 
-Base API path: /api
+## 👥 Contributors
 
-- Auth: /api/auth
-- Buses: /api/buses
-- Routes: /api/routes
-- Student: /api/student
-- Driver: /api/driver
-- Admin: /api/admin
-- Feedback: /api/feedback
+- [Your Name] - Full Stack Development
+- [Team Member 2] - Database Design
+- [Team Member 3] - Frontend Development
 
-See docs/API_REFERENCE.md for endpoint-level details.
+## 🙏 Acknowledgments
 
-## Database Entities
+- SRM University for project requirements
+- Open source community for amazing tools
+- shadcn/ui for beautiful components
 
-Main tables:
+---
 
-- students
-- drivers
-- admins
-- routes
-- route_stops
-- buses
-- live_locations
-- bookings
-- notifications
-- feedback
-
-## Project Notes
-
-- Backend is configured with CORS for FRONTEND_URL.
-- Protected routes use Bearer token authorization.
-- Role checks are enforced in middleware for student, driver, and admin access.
+**Note**: This is a DBMS course project demonstrating MySQL database design, implementation, and integration with a modern web application.

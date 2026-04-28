@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuthStore } from "@/store/auth.store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,23 +8,38 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/useToast";
 import { ArrowRight, Bell, BusFront, Settings } from "lucide-react";
 
+const TEST_ADMIN_EMAIL = process.env.NEXT_PUBLIC_TEST_ADMIN_EMAIL || "admin@srm.edu.in";
+const TEST_ADMIN_PASSWORD = process.env.NEXT_PUBLIC_TEST_ADMIN_PASSWORD || "admin123";
+const TEST_STUDENT_EMAIL = "student@srm.edu.in";
+const TEST_STUDENT_PASSWORD = "student123";
+const TEST_DRIVER_EMAIL = "driver@srm.edu.in";
+const TEST_DRIVER_PASSWORD = "driver123";
+
 export function LoginPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const login = useAuthStore((s) => s.login);
   const { toast } = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<"student" | "driver" | "admin">("student");
+  const [role, setRole] = useState<"student" | "driver">("student");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // Pre-select role from URL parameter
+  useEffect(() => {
+    const roleParam = searchParams.get("role");
+    if (roleParam === "student" || roleParam === "driver") {
+      setRole(roleParam);
+    }
+  }, [searchParams]);
+
+  const performLogin = async (loginEmail: string, loginPassword: string, loginRole: "student" | "driver") => {
     setIsLoading(true);
     try {
-      await login(email, password, role);
+      await login(loginEmail, loginPassword, loginRole);
       toast({ title: "Login successful!", variant: "success" });
       const user = useAuthStore.getState().user;
-      navigate(`/${user?.role || role}`);
+      navigate(`/${user?.role || loginRole}`);
     } catch (error: any) {
       toast({
         title: "Login failed",
@@ -34,6 +49,51 @@ export function LoginPage() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await performLogin(email, password, role);
+  };
+
+
+
+  const fillStudentCredentials = () => {
+    setRole("student");
+    setEmail(TEST_STUDENT_EMAIL);
+    setPassword(TEST_STUDENT_PASSWORD);
+    toast({
+      title: "Student test credentials loaded",
+      description: "Click Authenticate to continue.",
+      variant: "success",
+    });
+  };
+
+  const fillDriverCredentials = () => {
+    setRole("driver");
+    setEmail(TEST_DRIVER_EMAIL);
+    setPassword(TEST_DRIVER_PASSWORD);
+    toast({
+      title: "Driver test credentials loaded",
+      description: "Click Authenticate to continue.",
+      variant: "success",
+    });
+  };
+
+
+
+  const quickStudentLogin = async () => {
+    setRole("student");
+    setEmail(TEST_STUDENT_EMAIL);
+    setPassword(TEST_STUDENT_PASSWORD);
+    await performLogin(TEST_STUDENT_EMAIL, TEST_STUDENT_PASSWORD, "student");
+  };
+
+  const quickDriverLogin = async () => {
+    setRole("driver");
+    setEmail(TEST_DRIVER_EMAIL);
+    setPassword(TEST_DRIVER_PASSWORD);
+    await performLogin(TEST_DRIVER_EMAIL, TEST_DRIVER_PASSWORD, "driver");
   };
 
   return (
@@ -98,12 +158,57 @@ export function LoginPage() {
             <div className="space-y-2">
               <Label className="font-display text-[11px] tracking-[0.16em] text-white/60 uppercase">Access Role</Label>
               <Tabs value={role} onValueChange={(v) => setRole(v as typeof role)}>
-                <TabsList className="grid h-10 w-full grid-cols-3 bg-white/5 p-1">
+                <TabsList className="grid h-10 w-full grid-cols-2 bg-white/5 p-1">
                   <TabsTrigger value="student" className="font-display text-[10px] tracking-[0.12em] uppercase">Student</TabsTrigger>
                   <TabsTrigger value="driver" className="font-display text-[10px] tracking-[0.12em] uppercase">Driver</TabsTrigger>
-                  <TabsTrigger value="admin" className="font-display text-[10px] tracking-[0.12em] uppercase">Admin</TabsTrigger>
                 </TabsList>
               </Tabs>
+
+              {role === "student" && (
+                <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="h-9 border-white/15 bg-white/[0.02] text-xs tracking-[0.08em] text-white/80 uppercase hover:bg-white/10 hover:text-white"
+                    onClick={fillStudentCredentials}
+                    disabled={isLoading}
+                  >
+                    Use Student Test
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="h-9 border border-green-400/25 bg-green-500/10 text-xs tracking-[0.08em] text-green-100 uppercase hover:bg-green-500/20 hover:text-green-50"
+                    onClick={quickStudentLogin}
+                    disabled={isLoading}
+                  >
+                    Quick Student Login
+                  </Button>
+                </div>
+              )}
+
+              {role === "driver" && (
+                <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="h-9 border-white/15 bg-white/[0.02] text-xs tracking-[0.08em] text-white/80 uppercase hover:bg-white/10 hover:text-white"
+                    onClick={fillDriverCredentials}
+                    disabled={isLoading}
+                  >
+                    Use Driver Test
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="h-9 border border-orange-400/25 bg-orange-500/10 text-xs tracking-[0.08em] text-orange-100 uppercase hover:bg-orange-500/20 hover:text-orange-50"
+                    onClick={quickDriverLogin}
+                    disabled={isLoading}
+                  >
+                    Quick Driver Login
+                  </Button>
+                </div>
+              )}
             </div>
 
             <div className="flex items-center justify-between text-sm">

@@ -1,273 +1,263 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
-  Bell,
+  BadgeCheck,
   BusFront,
-  CalendarClock,
-  GraduationCap,
-  LayoutDashboard,
-  MapPinned,
-  Route,
-  Settings,
+  Clock3,
+  LocateFixed,
   ShieldCheck,
+  Sparkles,
+  Ticket,
+  Users,
 } from "lucide-react";
 
-const roleCards = [
-  {
-    icon: GraduationCap,
-    title: "Student",
-    description: "Track your shuttle in real-time, view occupancy, and receive proximity alerts.",
-    cta: "Enter Portal",
-    to: "/student",
-    highlight: false,
-  },
-  {
-    icon: BusFront,
-    title: "Driver",
-    description: "Manage routes, monitor traffic density, and communicate with dispatch instantly.",
-    cta: "Command Center",
-    to: "/driver",
-    highlight: true,
-  },
-  {
-    icon: LayoutDashboard,
-    title: "Admin",
-    description: "Global fleet oversight, route optimization, and command-grade analytics.",
-    cta: "Access HQ",
-    to: "/admin",
-    highlight: false,
-  },
+import { SearchForm } from "@/components/forms/SearchForm";
+
+const quickFacts = [
+  { value: "SRM", label: "Student commute network" },
+  { value: "Live", label: "Bus tracking" },
+  { value: "Routes", label: "Campus & city stops" },
+  { value: "Safe", label: "Verified trips" },
 ];
 
-const stats = [
-  { value: "12k+", label: "Daily Commutes" },
-  { value: "0.8s", label: "Latent Sync" },
-  { value: "24/7", label: "Fleet Support" },
-  { value: "100%", label: "Electric Fleet" },
+const studentHighlights = [
+  { icon: Ticket, title: "Book in seconds", text: "Find your route, compare buses, and book without extra steps." },
+  { icon: LocateFixed, title: "Track live", text: "See where your bus is and when it will reach your stop." },
+  { icon: Clock3, title: "Plan better", text: "Use timings that fit SRM class hours, labs, and exams." },
+  { icon: ShieldCheck, title: "Student-first", text: "Built for SRM students, with clean access and fewer distractions." },
 ];
 
 export function LandingPage() {
+  const navigate = useNavigate();
+
+  const handleSearch = (from: string, to: string) => {
+    const params = new URLSearchParams();
+    if (from) params.set("from", from);
+    if (to) params.set("to", to);
+    navigate(`/student/search?${params.toString()}`);
+  };
+
   return (
-    <div className="relative min-h-screen bg-black text-white overflow-hidden">
-      <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-white/10 bg-black/40 px-6 backdrop-blur-xl">
+    <div className="relative min-h-screen overflow-hidden">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/40 px-4 backdrop-blur-xl">
         <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between">
-          <div className="font-display text-xl font-bold tracking-tight uppercase">SRM Drives</div>
+          <Link to="/" className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 border border-white/20 backdrop-blur-sm">
+              <BusFront className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="font-display text-lg font-bold leading-none">SRM Drives</div>
+              <div className="text-[11px] uppercase tracking-[0.24em] text-white/60">For SRM students</div>
+            </div>
+          </Link>
 
           <nav className="hidden items-center gap-8 md:flex">
-            <Link className="font-display text-xs font-bold tracking-[0.2em] text-white border-b-2 border-white pb-1" to="/">
-              HOME
+            <Link className="text-sm font-medium text-white/60 transition-colors hover:text-white" to="/student/search">
+              Search buses
             </Link>
-            <Link className="font-display text-xs tracking-[0.2em] text-white/50 transition-colors hover:text-white" to="/student/search">
-              TRACK
+            <Link className="text-sm font-medium text-white/60 transition-colors hover:text-white" to="/about">
+              Routes
             </Link>
-            <Link className="font-display text-xs tracking-[0.2em] text-white/50 transition-colors hover:text-white" to="/about">
-              ROUTES
-            </Link>
-            <Link className="font-display text-xs tracking-[0.2em] text-white/50 transition-colors hover:text-white" to="/contact">
-              SUPPORT
+            <Link className="text-sm font-medium text-white/60 transition-colors hover:text-white" to="/contact">
+              Help
             </Link>
           </nav>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="text-white/80 hover:bg-white/10 hover:text-white">
-              <Bell className="h-5 w-5" />
+            <Button variant="ghost" size="sm" onClick={() => navigate("/login?role=driver")}>
+              Driver
             </Button>
-            <Button variant="ghost" size="icon" className="text-white/80 hover:bg-white/10 hover:text-white">
-              <Settings className="h-5 w-5" />
+            <Button variant="outline" onClick={() => navigate("/login?role=student")}>
+              Student Login
+            </Button>
+            <Button onClick={() => navigate("/student/search")}>
+              Book Now
             </Button>
           </div>
         </div>
       </header>
 
       <main className="pb-24 pt-16">
-        <section className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center px-6 text-center">
+        <section className="relative overflow-hidden bg-black/60 backdrop-blur-sm px-4 py-10 md:py-14 border-b border-white/10">
           <div className="pointer-events-none absolute inset-0">
-            <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/5 blur-[120px]" />
-            <div className="absolute right-1/4 top-1/4 h-[280px] w-[280px] rounded-full bg-white/10 blur-[96px]" />
+            <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-white/5 blur-3xl" />
+            <div className="absolute right-0 top-1/3 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
           </div>
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75 }}
-            className="relative z-10 mx-auto max-w-4xl space-y-6"
+            className="relative z-10 mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-center"
           >
-            <span className="inline-block rounded-full border border-white/10 bg-white/5 px-4 py-1.5 font-display text-[10px] tracking-[0.2em] text-white/60 uppercase">
-              The Future Of Transit
-            </span>
+            <div className="space-y-6 text-left">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase">
+                <Sparkles className="h-4 w-4" /> SRM student commute portal
+              </span>
 
-            <h1 className="font-display text-[56px] font-bold uppercase leading-[0.9] tracking-tight md:text-[96px]">
-              SRM <br /> <span className="shimmer-text">Drives</span>
-            </h1>
+              <h1 className="max-w-xl font-display text-4xl font-bold leading-[0.95] tracking-tight md:text-6xl">
+                Book your SRM bus the easy way.
+              </h1>
 
-            <p className="mx-auto max-w-2xl font-body text-white/50">
-              A hyper-efficient transportation ecosystem powered by precision tracking and seamless glass interfaces.
-              Engineered for the next generation of campus mobility.
-            </p>
+              <p className="max-w-xl text-base leading-7 text-white/85 md:text-lg">
+                Search routes, compare options, and track your college bus in one clean student-first experience.
+                Built for SRM students who need speed, clarity, and live updates.
+              </p>
 
-            <div className="flex flex-col justify-center gap-4 pt-8 sm:flex-row">
-              <Link to="/student/search">
-                <Button className="h-12 min-w-[220px] rounded-lg bg-white px-8 font-display font-bold tracking-wider text-black uppercase hover:bg-white/90">
-                  Initialize Tracking
+              <div className="grid gap-3 sm:grid-cols-2">
+                {quickFacts.map((item) => (
+                  <div key={item.label} className="rounded-2xl border border-white/20 bg-white/5 p-4 backdrop-blur-sm">
+                    <div className="font-display text-2xl font-bold">{item.value}</div>
+                    <div className="mt-1 text-sm text-white/80">{item.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+                <Button className="h-12 px-6 font-semibold" onClick={() => navigate("/student/search")}>
+                  Search buses
                 </Button>
-              </Link>
-              <Link to="/about">
-                <Button variant="outline" className="h-12 min-w-[220px] rounded-lg border-white/20 bg-transparent px-8 font-display font-bold tracking-wider text-white uppercase hover:bg-white/10">
-                  View Network Map
+                <Button
+                  variant="outline"
+                  className="h-12 px-6 font-semibold"
+                  onClick={() => navigate("/login?role=student")}
+                >
+                  Student login
                 </Button>
-              </Link>
+                <Button
+                  variant="outline"
+                  className="h-12 px-6 font-semibold"
+                  onClick={() => navigate("/login?role=driver")}
+                >
+                  Driver login
+                </Button>
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-white/20 bg-white/5 backdrop-blur-xl p-4 shadow-2xl md:p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">Search buses</div>
+                  <h2 className="mt-1 text-2xl font-bold">Find your ride</h2>
+                </div>
+                <div className="rounded-full bg-white/10 border border-white/20 px-3 py-1 text-xs font-semibold">
+                  SRM only
+                </div>
+              </div>
+
+              <SearchForm onSearch={handleSearch} />
+
+              <div className="mt-5 grid grid-cols-3 gap-3 text-center text-xs">
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-3">
+                  <BadgeCheck className="mx-auto mb-2 h-4 w-4" />
+                  Verified routes
+                </div>
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-3">
+                  <BusFront className="mx-auto mb-2 h-4 w-4" />
+                  Live tracking
+                </div>
+                <div className="rounded-2xl bg-white/5 border border-white/10 p-3">
+                  <Users className="mx-auto mb-2 h-4 w-4" />
+                  Student travel
+                </div>
+              </div>
             </div>
           </motion.div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 py-20">
-          <div className="grid gap-6 md:grid-cols-3">
-            {roleCards.map((card, idx) => (
+        <section className="mx-auto max-w-7xl px-4 py-12 md:py-16">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {studentHighlights.map((item, idx) => (
               <motion.article
-                key={card.title}
-                initial={{ opacity: 0, y: 20 }}
+                key={item.title}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className={`glass-panel group flex flex-col justify-between rounded-xl p-8 transition-all duration-500 hover:-translate-y-2 ${
-                  card.highlight ? "border-white/30 bg-white/5" : ""
-                }`}
+                transition={{ delay: idx * 0.07 }}
+                className="rounded-3xl border border-white/20 bg-white/5 backdrop-blur-sm p-6"
               >
-                <div className="space-y-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-colors group-hover:border-white/40">
-                    <card.icon className="h-5 w-5 text-white" />
-                  </div>
-                  <h3 className="font-display text-2xl font-bold uppercase tracking-tight">{card.title}</h3>
-                  <p className="font-body text-sm text-white/40">{card.description}</p>
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 border border-white/20">
+                  <item.icon className="h-5 w-5" />
                 </div>
-
-                <Link to={card.to} className="mt-12 block">
-                  <Button
-                    className={`h-12 w-full rounded-lg font-display text-xs font-bold tracking-[0.16em] uppercase ${
-                      card.highlight
-                        ? "bg-white text-black hover:bg-white/90"
-                        : "border border-white/10 bg-transparent text-white hover:bg-white hover:text-black"
-                    }`}
-                  >
-                    {card.cta}
-                  </Button>
-                </Link>
+                <h3 className="text-lg font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/70">{item.text}</p>
               </motion.article>
             ))}
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 py-20">
-          <div className="grid auto-rows-[220px] grid-cols-1 gap-6 md:grid-cols-12">
-            <article className="glass-panel group relative overflow-hidden rounded-xl p-8 md:col-span-8">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.12),transparent_52%)]" />
-              <div className="relative z-10 flex h-full flex-col justify-end">
-                <span className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-display text-[10px] tracking-[0.16em] uppercase">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> Live Precision
-                </span>
-                <h2 className="font-display text-3xl font-bold uppercase">Live Tracking</h2>
-                <p className="mt-2 max-w-lg font-body text-sm text-white/50">
-                  Sub-meter accuracy for every vehicle in the fleet. Know exactly where your ride is at all times.
-                </p>
-              </div>
-            </article>
-
-            <article className="glass-panel rounded-xl p-8 md:col-span-4">
-              <CalendarClock className="h-10 w-10 text-white" />
-              <h2 className="mt-4 font-display text-2xl font-bold uppercase">Dynamic Scheduling</h2>
-              <p className="mt-3 font-body text-sm text-white/40">
-                Sync routes with your calendar and receive departure reminders automatically.
+        <section className="mx-auto max-w-7xl px-4 pb-16">
+          <div className="grid gap-4 rounded-[28px] border border-white/20 bg-white/5 backdrop-blur-sm p-6 md:grid-cols-[1.2fr_0.8fr] md:p-8">
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">Most used by SRM students</div>
+              <h2 className="mt-2 text-3xl font-bold">Everything you need for campus travel.</h2>
+              <p className="mt-3 max-w-2xl text-white/70">
+                Search buses from hostels, academic blocks, and nearby stops. Keep it simple, fast, and useful for daily SRM commutes.
               </p>
-              <div className="mt-8 flex gap-2">
-                <div className="h-1 flex-1 rounded-full bg-white/20">
-                  <div className="h-full w-2/3 rounded-full bg-white" />
-                </div>
-                <div className="h-1 flex-1 rounded-full bg-white/20" />
-                <div className="h-1 flex-1 rounded-full bg-white/20" />
+              <div className="mt-6 flex flex-wrap gap-3">
+                {[
+                  "Main Gate",
+                  "Academic Block",
+                  "Hostel",
+                  "Library",
+                  "Kattankulathur",
+                ].map((tag) => (
+                  <span key={tag} className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm">
+                    {tag}
+                  </span>
+                ))}
               </div>
-            </article>
+            </div>
 
-            <article className="glass-panel flex flex-col items-center justify-center rounded-xl p-8 text-center md:col-span-4">
-              <div className="flex flex-wrap justify-center gap-3">
-                <span className="rounded-full border border-white/10 px-4 py-2 font-display text-[10px] tracking-[0.2em] text-white/40 uppercase">
-                  On Time
-                </span>
-                <span className="rounded-full border border-white px-4 py-2 font-display text-[10px] tracking-[0.2em] text-white uppercase">
-                  Departing
-                </span>
-                <span className="rounded-full border border-white/10 px-4 py-2 font-display text-[10px] tracking-[0.2em] text-white/40 uppercase">
-                  Boarding
-                </span>
+            <div className="rounded-3xl bg-white/5 border border-white/10 p-5">
+              <div className="text-sm font-semibold">Popular route actions</div>
+              <div className="mt-4 space-y-3">
+                <Button className="w-full justify-between" onClick={() => navigate("/student/search?from=Main%20Gate&to=Hostel") }>
+                  Main Gate to Hostel
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button variant="outline" className="w-full justify-between" onClick={() => navigate("/student/search?from=Academic%20Block&to=Library") }>
+                  Academic Block to Library
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button variant="outline" className="w-full justify-between" onClick={() => navigate("/student/search?from=Potheri&to=SRM%20University") }>
+                  Potheri to SRM University
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
               </div>
-              <p className="mt-6 font-body text-sm text-white/40">Instant status synchronization across all nodes.</p>
-            </article>
-
-            <article className="glass-panel flex items-center justify-between rounded-xl p-8 md:col-span-8">
-              <div className="max-w-md space-y-3">
-                <h2 className="font-display text-2xl font-bold uppercase">Universal Network</h2>
-                <p className="font-body text-sm text-white/40">
-                  Spanning all campus zones with optimized route density for near zero-wait rides.
-                </p>
-                <Link to="/about" className="inline-flex items-center gap-2 font-display text-xs tracking-[0.2em] text-white/80 uppercase">
-                  View Nodes <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <div className="relative hidden h-44 w-44 sm:block">
-                <div className="absolute inset-0 animate-[spin_20s_linear_infinite] rounded-full border border-white/10" />
-                <div className="absolute inset-4 animate-[spin_16s_linear_infinite_reverse] rounded-full border border-white/20" />
-                <div className="absolute inset-8 animate-[spin_10s_linear_infinite] rounded-full border border-white/30" />
-                <div className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white blur-[2px]" />
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section className="border-y border-white/10 bg-white/5 px-6 py-20">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-12 text-center md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="space-y-2">
-                <p className="font-display text-4xl font-bold">{stat.value}</p>
-                <p className="font-display text-[10px] tracking-[0.2em] text-white/40 uppercase">{stat.label}</p>
-              </div>
-            ))}
+            </div>
           </div>
         </section>
       </main>
 
-      <nav className="fixed bottom-0 left-0 z-50 flex h-20 w-full items-center justify-around border-t border-white/10 bg-black/70 px-4 backdrop-blur-2xl md:hidden">
-        <Link className="flex flex-col items-center rounded-xl bg-white/10 px-4 py-2 text-white" to="/student/search">
-          <MapPinned className="h-5 w-5" />
-          <span className="mt-1 font-display text-[10px] tracking-[0.1em] uppercase">Map</span>
+      <nav className="fixed bottom-0 left-0 z-50 flex h-18 w-full items-center justify-around border-t border-white/10 bg-black/40 px-4 backdrop-blur-xl md:hidden">
+        <Link className="flex flex-col items-center rounded-xl px-4 py-2" to="/student/search">
+          <LocateFixed className="h-5 w-5" />
+          <span className="mt-1 text-[10px] font-semibold tracking-[0.1em] uppercase">Search</span>
         </Link>
-        <Link className="flex flex-col items-center px-4 py-2 text-white/40 transition-colors hover:text-white" to="/about">
-          <Route className="h-5 w-5" />
-          <span className="mt-1 font-display text-[10px] tracking-[0.1em] uppercase">Routes</span>
+        <Link className="flex flex-col items-center px-4 py-2 text-white/60 transition-colors hover:text-white" to="/login?role=student">
+          <Users className="h-5 w-5" />
+          <span className="mt-1 text-[10px] font-semibold tracking-[0.1em] uppercase">Student</span>
         </Link>
-        <Link className="flex flex-col items-center px-4 py-2 text-white/40 transition-colors hover:text-white" to="/student/bookings">
-          <CalendarClock className="h-5 w-5" />
-          <span className="mt-1 font-display text-[10px] tracking-[0.1em] uppercase">Schedule</span>
-        </Link>
-        <Link className="flex flex-col items-center px-4 py-2 text-white/40 transition-colors hover:text-white" to="/login">
-          <ShieldCheck className="h-5 w-5" />
-          <span className="mt-1 font-display text-[10px] tracking-[0.1em] uppercase">Access</span>
+        <Link className="flex flex-col items-center px-4 py-2 text-white/60 transition-colors hover:text-white" to="/login?role=driver">
+          <BusFront className="h-5 w-5" />
+          <span className="mt-1 text-[10px] font-semibold tracking-[0.1em] uppercase">Driver</span>
         </Link>
       </nav>
 
-      <footer className="border-t border-white/10 bg-black px-6 py-12">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 md:flex-row">
-          <div className="font-display text-xl font-bold tracking-tight uppercase">SRM Drives</div>
-
-          <div className="flex gap-8 font-display text-[10px] tracking-[0.2em] text-white/30 uppercase">
-            <Link className="transition-colors hover:text-white" to="/about">Privacy</Link>
-            <Link className="transition-colors hover:text-white" to="/about">Terms</Link>
-            <Link className="transition-colors hover:text-white" to="/about">Security</Link>
-            <Link className="transition-colors hover:text-white" to="/contact">API</Link>
+      <footer className="border-t border-white/10 bg-black/40 backdrop-blur-xl px-4 py-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
+          <div className="text-sm font-semibold">SRM Drives</div>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-white/60">
+            <Link className="hover:text-white" to="/about">Routes</Link>
+            <Link className="hover:text-white" to="/contact">Help</Link>
+            <span className="text-white/20">|</span>
+            <Link className="hover:text-white" to="/login?role=student">Student</Link>
+            <Link className="hover:text-white" to="/login?role=driver">Driver</Link>
           </div>
-
-          <div className="font-display text-[10px] tracking-[0.2em] text-white/20 uppercase">2024 SRM Transit Systems</div>
+          <div className="text-xs text-white/40">Built for SRM student travel</div>
         </div>
       </footer>
     </div>

@@ -59,17 +59,17 @@ export interface RouteStop {
   routeId: number;
   stopName: string;
   stopOrder: number;
-  lat: number;
-  lng: number;
+  lat: number | string;
+  lng: number | string;
   etaMinutes: number | null;
 }
 
 export interface LiveLocation {
   id: number;
   busId: number;
-  lat: number;
-  lng: number;
-  speed: number;
+  lat: number | string;
+  lng: number | string;
+  speed: number | string;
   currentStop: string | null;
   nextStop: string | null;
   updatedAt: string;

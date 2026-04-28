@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/cards/StatCard";
-import { Bus, MapPin, Users, Navigation } from "lucide-react";
+import { Bus, MapPin, Users, Navigation, Plus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
@@ -46,10 +46,16 @@ export function DriverDashboard() {
               Welcome, {user?.name}
             </p>
           </div>
-          <Button onClick={() => navigate("/driver/trip")}>
-            <Navigation className="h-4 w-4 mr-2" />
-            {dashboard?.tripStatus === "on_trip" ? "Manage Trip" : "Start Trip"}
-          </Button>
+          <div className="flex gap-2">
+            <Button onClick={() => navigate("/driver/create-trip")} variant="outline">
+              <Plus className="h-4 w-4 mr-2" />
+              Create Trip
+            </Button>
+            <Button onClick={() => navigate("/driver/trip")}>
+              <Navigation className="h-4 w-4 mr-2" />
+              {dashboard?.tripStatus === "on_trip" ? "Manage Trip" : "Trip Control"}
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">

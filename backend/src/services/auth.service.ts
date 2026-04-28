@@ -4,6 +4,16 @@ import { eq } from "drizzle-orm";
 import { hashPassword, comparePassword } from "../utils/hash";
 import { generateTokens } from "../utils/jwt";
 
+const DEV_AUTH_BYPASS_ENABLED =
+  process.env.NODE_ENV !== "production" &&
+  (process.env.ENABLE_DEV_AUTH_BYPASS || "true") === "true";
+const DEV_ADMIN_EMAIL = process.env.TEST_ADMIN_EMAIL || "admin@srm.edu.in";
+const DEV_ADMIN_PASSWORD = process.env.TEST_ADMIN_PASSWORD || "admin123";
+const DEV_STUDENT_EMAIL = "student@srm.edu.in";
+const DEV_STUDENT_PASSWORD = "student123";
+const DEV_DRIVER_EMAIL = "driver@srm.edu.in";
+const DEV_DRIVER_PASSWORD = "driver123";
+
 export const authService = {
   async registerStudent(data: {
     name: string;
@@ -91,6 +101,69 @@ export const authService = {
   },
 
   async login(email: string, password: string, role: string) {
+    // Dev bypass for admin
+    if (
+      DEV_AUTH_BYPASS_ENABLED &&
+      role === "admin" &&
+      email === DEV_ADMIN_EMAIL &&
+      password === DEV_ADMIN_PASSWORD
+    ) {
+      const tokens = generateTokens({ id: 0, email, role: "admin" });
+      return {
+        user: {
+          id: 0,
+          name: "Test Admin",
+          email,
+          role: "admin",
+        },
+        ...tokens,
+      };
+    }
+
+    // Dev bypass for student
+    if (
+      DEV_AUTH_BYPASS_ENABLED &&
+      role === "student" &&
+      email === DEV_STUDENT_EMAIL &&
+      password === DEV_STUDENT_PASSWORD
+    ) {
+      const tokens = generateTokens({ id: 999, email, role: "student" });
+      return {
+        user: {
+          id: 999,
+          name: "Test Student",
+          email,
+          role: "student",
+          registrationNumber: "RA2111003010999",
+          department: "Computer Science",
+          year: 3,
+          phone: "9876543210",
+        },
+        ...tokens,
+      };
+    }
+
+    // Dev bypass for driver
+    if (
+      DEV_AUTH_BYPASS_ENABLED &&
+      role === "driver" &&
+      email === DEV_DRIVER_EMAIL &&
+      password === DEV_DRIVER_PASSWORD
+    ) {
+      const tokens = generateTokens({ id: 888, email, role: "driver" });
+      return {
+        user: {
+          id: 888,
+          name: "Test Driver",
+          email,
+          role: "driver",
+          phone: "9876543211",
+          licenseNumber: "DL1234567890",
+        },
+        ...tokens,
+      };
+    }
+
     let user: any;
 
     if (role === "student") {

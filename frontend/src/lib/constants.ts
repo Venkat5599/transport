@@ -1,4 +1,4 @@
-export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 export const ROUTES = {
   HOME: "/",
@@ -34,10 +34,10 @@ export const BOOKING_STATUSES = {
 } as const;
 
 export const SRM_LOCATION = {
-  lat: 12.8231,
-  lng: 80.0444,
-  name: "SRM University, Kattankulathur",
+  lat: 16.4419,
+  lng: 80.0985,
+  name: "SRM AP University, Amaravati",
 };
 
-export const DEFAULT_MAP_CENTER: [number, number] = [12.8231, 80.0444];
-export const DEFAULT_MAP_ZOOM = 14;
+export const DEFAULT_MAP_CENTER: [number, number] = [16.4419, 80.0985];
+export const DEFAULT_MAP_ZOOM = 12;

@@ -4,8 +4,9 @@ import { useTheme } from "@/lib/theme";
 import { getInitials } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Bus, Moon, Sun, Menu, X, LogOut } from "lucide-react";
+import { Bus, Moon, Sun, Menu, X, LogOut, LocateFixed, Ticket } from "lucide-react";
 import { useState } from "react";
+import type { Role } from "@/types";
 
 export function Navbar() {
   const { user, isAuthenticated } = useAuthStore();
@@ -15,7 +16,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const logout = useAuthStore((s) => s.logout);
 
-  const protectedPaths = {
+  const protectedPaths: Record<Exclude<Role, 'admin'>, Array<{label: string, path: string}>> = {
     student: [
       { label: "Dashboard", path: "/student" },
       { label: "Search Buses", path: "/student/search" },
@@ -25,33 +26,23 @@ export function Navbar() {
       { label: "Dashboard", path: "/driver" },
       { label: "Trip Control", path: "/driver/trip" },
     ],
-    admin: [
-      { label: "Dashboard", path: "/admin" },
-      { label: "Buses", path: "/admin/buses" },
-      { label: "Routes", path: "/admin/routes" },
-      { label: "Drivers", path: "/admin/drivers" },
-      { label: "Analytics", path: "/admin/analytics" },
-    ],
   };
 
   const navLinks = [
     { label: "Home", path: "/" },
-    { label: "About", path: "/about" },
-    { label: "Contact", path: "/contact" },
+    { label: "Search", path: "/student/search" },
+    { label: "Routes", path: "/about" },
+    { label: "Help", path: "/contact" },
   ];
 
-  const dashboardPath = user
-    ? protectedPaths[user.role][0].path
-    : "/login";
-
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl">
       <div className="container flex h-16 items-center justify-between px-4 mx-auto max-w-7xl">
         <Link to="/" className="flex items-center gap-2 font-bold text-xl">
-          <Bus className="h-6 w-6 text-primary" />
-          <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            SRM Drives
-          </span>
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 border border-white/20 backdrop-blur-sm">
+            <Bus className="h-5 w-5" />
+          </div>
+          <span>SRM Drives</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-6">
@@ -59,10 +50,10 @@ export function Navbar() {
             <Link
               key={link.path}
               to={link.path}
-              className={`text-sm font-medium transition-colors hover:text-primary ${
+              className={`text-sm font-medium transition-colors hover:text-white ${
                 location.pathname === link.path
-                  ? "text-primary"
-                  : "text-muted-foreground"
+                  ? "text-white"
+                  : "text-white/60"
               }`}
             >
               {link.label}
@@ -71,7 +62,7 @@ export function Navbar() {
 
           {isAuthenticated && user && (
             <>
-              {protectedPaths[user.role].map((link) => (
+              {user.role !== 'admin' && protectedPaths[user.role]?.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -89,6 +80,10 @@ export function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
+          <Button variant="outline" onClick={() => navigate("/student/search")}>
+            <LocateFixed className="mr-2 h-4 w-4" /> Track bus
+          </Button>
+
           <Button variant="ghost" size="icon" onClick={toggleTheme}>
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
@@ -96,7 +91,7 @@ export function Navbar() {
           {isAuthenticated && user ? (
             <div className="flex items-center gap-3">
               <Avatar className="h-8 w-8">
-                <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+                <AvatarFallback className="bg-white/10 border border-white/20 text-xs">
                   {getInitials(user.name)}
                 </AvatarFallback>
               </Avatar>
@@ -133,13 +128,13 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t bg-background p-4">
+        <div className="md:hidden border-t border-white/10 bg-black/40 backdrop-blur-xl p-4">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className="text-sm font-medium p-2 rounded-md hover:bg-accent"
+                className="rounded-md p-2 text-sm font-medium hover:bg-white/10"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
@@ -147,7 +142,7 @@ export function Navbar() {
             ))}
             {isAuthenticated && user && (
               <>
-                {protectedPaths[user.role].map((link) => (
+                {user.role !== 'admin' && protectedPaths[user.role]?.map((link) => (
                   <Link
                     key={link.path}
                     to={link.path}

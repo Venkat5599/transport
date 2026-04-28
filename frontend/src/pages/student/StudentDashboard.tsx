@@ -3,6 +3,7 @@ import { useAuthStore } from "@/store/auth.store";
 import { useBuses } from "@/hooks/useBuses";
 import { Card, CardContent } from "@/components/ui/card";
 import { BusCard } from "@/components/cards/BusCard";
+import { StartDemoButton } from "@/components/demo/StartDemoButton";
 import { useNavigate } from "react-router-dom";
 import { Bus, Calendar, Navigation, Star } from "lucide-react";
 
@@ -52,6 +53,11 @@ export function StudentDashboard() {
             </Card>
           </motion.div>
         ))}
+      </div>
+
+      {/* Demo Trip Button */}
+      <div className="mb-8">
+        <StartDemoButton />
       </div>
 
       <div className="mb-8">

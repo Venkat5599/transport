@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import api from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatCard } from "@/components/cards/StatCard";
+import { BusSimulator } from "@/components/simulation/BusSimulator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Users, Bus, Map, Activity, TrendingUp, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
@@ -119,6 +120,11 @@ export function AdminDashboard() {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+
+            {/* Bus Simulator for Testing */}
+            <div className="mt-4">
+              <BusSimulator />
             </div>
           </TabsContent>
 

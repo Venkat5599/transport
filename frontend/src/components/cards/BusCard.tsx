@@ -36,7 +36,7 @@ export function BusCard({ bus, showTrack = true }: BusCardProps) {
           {bus.route && (
             <>
               <div className="flex items-center gap-2 text-sm">
-                <MapPin className="h-4 w-4 text-green-500" />
+                <MapPin className="h-4 w-4" />
                 <span>{bus.route.startLocation}</span>
                 <span className="text-muted-foreground">→</span>
                 <span>{bus.route.endLocation}</span>

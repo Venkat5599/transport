@@ -10,6 +10,8 @@ import { studentRoutes } from "./routes/student.routes";
 import { driverRoutes } from "./routes/driver.routes";
 import { adminRoutes } from "./routes/admin.routes";
 import { feedbackRoutes } from "./routes/feedback.routes";
+import simulationRoutes from "./routes/simulation.routes";
+import { demoRoutes } from "./routes/demo.routes";
 import { success } from "./utils/response";
 
 const app = new Hono();
@@ -45,6 +47,8 @@ app.route("/api/student", studentRoutes);
 app.route("/api/driver", driverRoutes);
 app.route("/api/admin", adminRoutes);
 app.route("/api/feedback", feedbackRoutes);
+app.route("/api/simulation", simulationRoutes);
+app.route("/api/demo", demoRoutes);
 
 app.notFound((c) => {
   return c.json({ success: false, message: "Route not found" }, 404);

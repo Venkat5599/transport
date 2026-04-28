@@ -42,13 +42,14 @@ export function SearchForm({ onSearch, isLoading }: SearchFormProps) {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 items-end">
         <div className="space-y-2">
-          <Label htmlFor="from">From</Label>
+          <Label htmlFor="from" className="text-white/80">From</Label>
           <Input
             id="from"
-            placeholder="Pickup location"
+            placeholder="SRM pickup point"
             value={from}
             onChange={(e) => setFrom(e.target.value)}
             list="locations-from"
+            className="h-12"
           />
           <datalist id="locations-from">
             {POPULAR_LOCATIONS.map((loc) => (
@@ -68,13 +69,14 @@ export function SearchForm({ onSearch, isLoading }: SearchFormProps) {
         </Button>
 
         <div className="space-y-2">
-          <Label htmlFor="to">To</Label>
+          <Label htmlFor="to" className="text-white/80">To</Label>
           <Input
             id="to"
-            placeholder="Drop location"
+            placeholder="Campus or city stop"
             value={to}
             onChange={(e) => setTo(e.target.value)}
             list="locations-to"
+            className="h-12"
           />
           <datalist id="locations-to">
             {POPULAR_LOCATIONS.map((loc) => (

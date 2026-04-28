@@ -41,8 +41,13 @@ busRoutes.get("/:id/live", async (c) => {
   try {
     const id = parseInt(c.req.param("id"));
     const location = await busService.getLiveLocation(id);
+    
+    // Add debug logging
+    console.log('Live location request for bus', id, ':', location);
+    
     return success(c, location);
   } catch (err: any) {
+    console.log('Live location error for bus', id, ':', err.message);
     return error(c, err.message, 404);
   }
 });

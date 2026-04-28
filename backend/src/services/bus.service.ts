@@ -1,9 +1,13 @@
 import { db } from "../db";
 import { buses, routes, routeStops, liveLocations } from "../db/schema";
 import { eq, like, or, and } from "drizzle-orm";
+import { demoService } from "./demo.service";
 
 export const busService = {
   async getAll() {
+    // Ensure demo data exists
+    await demoService.createDemoData();
+    
     const allBuses = await db.select().from(buses);
     const busesWithRoutes = [];
 
